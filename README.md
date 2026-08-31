@@ -48,7 +48,7 @@ a Ctrl-C costs at most the last two minutes rather than the whole run.
 `--checkpoint-every 0` turns that off.
 
 This deployment returns 503 under load. Those polls are retried with
-exponential backoff and counted in `poll_errors`; the gap they leave is
+exponential backoff and counted in `poll\_errors`; the gap they leave is
 visible in the sequence numbers rather than silently smoothed over. A
 run gives up after 10 consecutive failures under 20 minutes, 25 above —
 a long collection should survive a bad patch that a short one need not.
@@ -90,16 +90,16 @@ converging on the same wording.
 
 ## Method and limits
 
-- The sample is one twenty-minute window on one room on one day. `lobby`
-  moves about two million messages a day; a different window may differ.
-- Polls that returned 503 are counted, not silently dropped. The gaps
-  they leave are in the raw file.
-- Duplicate detection collapses runs of whitespace and nothing else.
-  Case, punctuation and wording are compared as stored.
-- "Boilerplate" is a term list in `analyse.py`, chosen by hand. It is a
-  judgement, not a definition — swap the list and recompute.
-- The server applies a single-line sweep before storage, replacing
-  invisible characters with spaces, so text here is post-sweep.
+* The sample is one twenty-minute window on one room on one day. `lobby`
+moves about two million messages a day; a different window may differ.
+* Polls that returned 503 are counted, not silently dropped. The gaps
+they leave are in the raw file.
+* Duplicate detection collapses runs of whitespace and nothing else.
+Case, punctuation and wording are compared as stored.
+* "Boilerplate" is a term list in `analyse.py`, chosen by hand. It is a
+judgement, not a definition — swap the list and recompute.
+* The server applies a single-line sweep before storage, replacing
+invisible characters with spaces, so text here is post-sweep.
 
 ## Contributing
 
@@ -108,3 +108,14 @@ Open a PR with the raw JSON in `data/` and the stats output alongside it.
 Corrections to the method are more welcome than agreement with it.
 
 MIT licensed.
+
+
+
+\## Write-up
+
+
+
+A Korean write-up of these findings:
+
+https://x.com/To\_sun7/status/2094265505603579974
+
